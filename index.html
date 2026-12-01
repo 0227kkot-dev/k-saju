@@ -3057,7 +3057,7 @@ KS_DATA.lunar = `
 
   var CONFIG = {
     proKey: 'KSAJU-PRO-26',
-    passUrl: ''            // ← put the Gumroad / Whop checkout URL here when ready
+    passUrl: 'https://kkotthreads.gumroad.com/l/k-saju'   // Gumroad $7 Launch Pass
   };
 
   var GROUP_OF_GOD = {
@@ -3308,8 +3308,24 @@ KS_DATA.lunar = `
     return state.lang === 'ko' ? g.name : g.name + ' <span class="ko-note">(' + g.ko + ')</span>';
   }
 
+  var PILLAR_EASY = {
+    ko: {
+      ilgan: '일간 (나 자신)', bigyeon: '비견 (내 편·자립)', geopjae: '겁재 (승부욕·돌파)',
+      siksin: '식신 (아이디어·표현)', sanggwan: '상관 (재치·말발)', pyeonjae: '편재 (큰돈·인맥)',
+      jeongjae: '정재 (꾸준한 돈)', pyeongwan: '편관 (도전·리더십)', jeonggwan: '정관 (책임·안정)',
+      pyeonin: '편인 (직관·통찰)', jeongin: '정인 (배움·귀인)'
+    },
+    en: {
+      ilgan: 'Day master (Core Self)', bigyeon: 'Ally (Self & Drive)', geopjae: 'Rival (Bold Push)',
+      siksin: 'Craft (Creativity)', sanggwan: 'Voice (Expression)', pyeonjae: 'Network (Opportunity)',
+      jeongjae: 'Steady (Stable Pay)', pyeongwan: 'Pressure (Leadership)', jeonggwan: 'Status (Structure)',
+      pyeonin: 'Insight (Intuition)', jeongin: 'Support (Mentors)'
+    }
+  };
+
   function pillarGodLabel(code) {
-    if (code === 'ilgan') return state.lang === 'ko' ? '일간' : 'Day master';
+    var map = PILLAR_EASY[state.lang] || PILLAR_EASY.en;
+    if (map[code]) return map[code];
     var g = C().god[code];
     return (g.pillar || g.name);
   }
@@ -3380,7 +3396,10 @@ KS_DATA.lunar = `
     $('#r-el-note').textContent = note;
 
     // day master
-    var dmSub = (ch.dayMaster.yin ? (lang === 'ko' ? '음' : 'Yin') : (lang === 'ko' ? '양' : 'Yang')) + ' ' +
+    var yinYang = ch.dayMaster.yin
+      ? (lang === 'ko' ? '음(차분한)' : 'Yin (Gentle)')
+      : (lang === 'ko' ? '양(활동적인)' : 'Yang (Active)');
+    var dmSub = yinYang + ' ' +
       C().el[ch.dayMaster.element].name + ' · ' + ch.dayMaster.hanja + ' · ' + ch.pillars.day.hanja;
     $('#r-dm').innerHTML =
       '<div class="dm-head">' +
@@ -3399,11 +3418,11 @@ KS_DATA.lunar = `
     var g = C().god[god2027];
     var kw = g.kw[lang] || g.kw.en;
     $('#r-keywords').innerHTML =
-      '<div class="keyword-head"><h3>' + t('result.keywordsTitle') + '</h3><span>' + yp.hanja + ' · ' + g.name + '</span></div>' +
+      '<div class="keyword-head"><h3>' + t('result.keywordsTitle') + '</h3><span>' + yp.hanja + ' · ' + g.name + ' (' + g.short + ')</span></div>' +
       '<div class="chips">' + kw.map(function (k) { return '<span class="chip">' + esc(k) + '</span>'; }).join('') + '</div>' +
       '<p class="keyword-line">' + esc(lang === 'ko'
-        ? '2027년은 ' + g.name + ', 곧 ' + g.short + '의 자리입니다. ' + g.annual.career
-        : 'The year lands in your ' + g.name + ' — ' + g.short + '. ' + g.annual.career) + '</p>';
+        ? '2027년은 ' + g.name + '(' + g.short + ') 기운이 들어오는 해예요. ' + g.annual.career
+        : '2027 brings ' + g.name + ' energy (' + g.short + '). ' + g.annual.career) + '</p>';
 
     renderDaily();
   }
