@@ -514,6 +514,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em
 footer.site-footer { padding: 30px 0 42px; border-top: 1px solid var(--line); margin-top: 36px; }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
 .footer-inner .hanja { font-family: var(--serif); color: var(--celadon-deep); letter-spacing: .34em; }
+.dir-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.dir-badges-label { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); opacity: .8; }
+.dir-badge { display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 11px; color: var(--muted); text-decoration: none; transition: color .15s, border-color .15s; }
+.dir-badge svg { width: 9px; height: 9px; opacity: .75; }
+.dir-badge:hover { color: var(--ink); border-color: var(--ink); }
 
 /* toast */
 .toast {
@@ -901,6 +906,11 @@ footer.site-footer { padding: 30px 0 42px; border-top: 1px solid var(--line); ma
   <div class="wrap footer-inner">
     <span class="hanja" aria-hidden="true">四柱八字</span>
     <span>K-Saju · <span data-i18n="footer.note">Entertainment and self-reflection only</span></span>
+    <nav class="dir-badges" aria-label="Directory listings">
+      <span class="dir-badges-label">Featured on</span>
+      <a class="dir-badge" href="https://earlyhunt.com/" target="_blank" rel="noopener">EarlyHunt<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.5 3.2h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="dir-badge" href="https://tikulaunch.com/" target="_blank" rel="noopener">TikuLaunch<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.5 3.2h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
   </div>
 </footer>
 
